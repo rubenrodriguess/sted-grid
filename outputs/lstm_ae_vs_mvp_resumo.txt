@@ -1,0 +1,7 @@
+linhas=34271
+both_true=97
+only_lstm_ae=443
+only_mvp=583
+both_false=33148
+jaccard=0.0864
+cohen_kappa=0.1440

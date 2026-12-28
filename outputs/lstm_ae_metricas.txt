@@ -1,0 +1,10 @@
+tempo_treino_s=36.77
+linhas_input=34294
+janelas_total=34271
+window_size=24
+hidden_size=32
+best_val_mse=0.043676
+threshold_p99_train=0.100313
+anomalia_rate_train=1.00%
+anomalia_rate_val=4.84%
+anomalia_rate_test=0.99%
