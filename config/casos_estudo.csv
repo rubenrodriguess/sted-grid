@@ -1,0 +1,10 @@
+﻿caso_id,tipo_evento,janela,data,codigo_postal
+caso_1_pico_inverno,Pico consumo inverno,D-1,2023-01-30,2840
+caso_1_pico_inverno,Pico consumo inverno,D,2023-01-31,2840
+caso_1_pico_inverno,Pico consumo inverno,D+1,2023-02-01,2840
+caso_2_vale_pascoa,Vale consumo (Pascoa),D-1,2023-04-08,2840
+caso_2_vale_pascoa,Vale consumo (Pascoa),D,2023-04-09,2840
+caso_2_vale_pascoa,Vale consumo (Pascoa),D+1,2023-04-10,2840
+caso_3_baseline,Dia referencia normal,D-1,2023-05-10,2840
+caso_3_baseline,Dia referencia normal,D,2023-05-11,2840
+caso_3_baseline,Dia referencia normal,D+1,2023-05-12,2840
