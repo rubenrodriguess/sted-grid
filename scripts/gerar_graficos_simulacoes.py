@@ -54,7 +54,7 @@ for ax, cid in zip(axes, casos_ordem):
     ax.tick_params(axis="x", rotation=25)
     ax.legend(loc="upper right", fontsize=8.5, frameon=True)
 
-fig.suptitle("STED-GRID (CP 2840) — Consumo Real vs. Previsão Prophet nas Janelas [D-1, D, D+1]", fontsize=13, fontweight="bold")
+fig.suptitle("STED-GRID (Piloto DICO 0907 / 0603) — Consumo Real vs. Previsão Prophet nas Janelas [D-1, D, D+1]", fontsize=13, fontweight="bold")
 fig.tight_layout()
 fig.savefig(out_dir / "01_kwh_vs_yhat_janelas.png", dpi=160)
 plt.close(fig)
@@ -84,7 +84,7 @@ for ax, cid in zip(axes, casos_ordem):
     ax.tick_params(axis="x", rotation=25)
     ax.legend(loc="lower left", fontsize=8.5, frameon=True)
 
-fig.suptitle("STED-GRID (CP 2840) — Resíduo Relativo ((kwh - yhat) / |yhat|) por Janela", fontsize=13, fontweight="bold")
+fig.suptitle("STED-GRID (Piloto DICO 0907 / 0603) — Resíduo Relativo ((kwh - yhat) / |yhat|) por Janela", fontsize=13, fontweight="bold")
 fig.tight_layout()
 fig.savefig(out_dir / "02_residuo_relativo_janelas.png", dpi=160)
 plt.close(fig)
@@ -128,7 +128,7 @@ ax.set_xticks(x)
 ax.set_xticklabels(res_dia["rotulo"], fontsize=8.5)
 ax.set_ylabel("Energia Média Horária (kWh)")
 ax.set_ylim(0, max_val * 1.34)
-ax.set_title("STED-GRID (CP 2840) — Consumo Médio Real vs. Previsão Prophet por Dia [D-1, D, D+1]", fontsize=12, fontweight="bold")
+ax.set_title("STED-GRID (Piloto DICO 0907 / 0603) — Consumo Médio Real vs. Previsão Prophet por Dia [D-1, D, D+1]", fontsize=12, fontweight="bold")
 ax.grid(True, axis="y", linestyle=":", alpha=0.5)
 ax.legend(loc="upper center", bbox_to_anchor=(0.5, 1.14), ncol=2, frameon=True)
 
