@@ -97,6 +97,25 @@ if modo.startswith("REAL"):
                 yaxis_title="kWh",
             )
             st.plotly_chart(fig_t, use_container_width=True)
+
+    p_uni = PROC_DIR / "lstm_ae_nacional.parquet"
+    p_multi = PROC_DIR / "lstm_ae_multi_nacional.parquet"
+    if p_uni.exists() or p_multi.exists():
+        with st.expander("Benchmark Experimental ? LSTM Autoencoder (Uni / Multi)"):
+            if p_uni.exists():
+                u = carregar_parquet(p_uni).copy()
+                u["ds"] = pd.to_datetime(u["ds"])
+                if getattr(u["ds"].dt, "tz", None) is not None:
+                    u["ds"] = u["ds"].dt.tz_localize(None)
+                u_sub = u[u["ds"].between(inicio, fim)]
+                st.caption(f"Univariado na janela: {int(u_sub['anomalia_lstm_ae'].sum())} alertas")
+            if p_multi.exists():
+                m = carregar_parquet(p_multi).copy()
+                m["ds"] = pd.to_datetime(m["ds"])
+                if getattr(m["ds"].dt, "tz", None) is not None:
+                    m["ds"] = m["ds"].dt.tz_localize(None)
+                m_sub = m[m["ds"].between(inicio, fim)]
+                st.caption(f"Multivariado (4 tens?es) na janela: {int(m_sub['anomalia_lstm_ae_multi'].sum())} alertas")
     st.stop()
 
 # Modo SIMULADO / PILOTO

@@ -1,0 +1,10 @@
+rows=34321
+seq_len=24
+features=baixa_tensao_kwh,media_tensao_kwh,alta_tensao_kwh,muito_alta_tensao_kwh
+threshold_p99_train=0.158556
+anomalias_multi=720
+mvp_overlap_n=34298
+tp=50 fp=670 fn=630 tn=32948
+jaccard_vs_mvp=0.0370
+kappa_vs_mvp=0.0521
+jaccard_vs_uni=0.2192 (overlap_multi_uni=222)
