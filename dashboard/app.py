@@ -101,7 +101,7 @@ if modo.startswith("REAL"):
     p_uni = PROC_DIR / "lstm_ae_nacional.parquet"
     p_multi = PROC_DIR / "lstm_ae_multi_nacional.parquet"
     if p_uni.exists() or p_multi.exists():
-        with st.expander("Benchmark Experimental ? LSTM Autoencoder (Uni / Multi)"):
+        with st.expander("Benchmark Experimental - LSTM Autoencoder (Uni / Multi)"):
             if p_uni.exists():
                 u = carregar_parquet(p_uni).copy()
                 u["ds"] = pd.to_datetime(u["ds"])
