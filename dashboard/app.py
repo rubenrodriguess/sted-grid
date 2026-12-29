@@ -115,7 +115,7 @@ if modo.startswith("REAL"):
                 if getattr(m["ds"].dt, "tz", None) is not None:
                     m["ds"] = m["ds"].dt.tz_localize(None)
                 m_sub = m[m["ds"].between(inicio, fim)]
-                st.caption(f"Multivariado (4 tens?es) na janela: {int(m_sub['anomalia_lstm_ae_multi'].sum())} alertas")
+                st.caption(f"Multivariado (4 tensões) na janela: {int(m_sub['anomalia_lstm_ae_multi'].sum())} alertas")
     st.stop()
 
 # Modo SIMULADO / PILOTO
