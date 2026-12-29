@@ -1,0 +1,13 @@
+{
+  "registos_total": 34271,
+  "border_artifacts": 1,
+  "prioridades": {
+    "NORMAL": 32697,
+    "BAIXA": 879,
+    "MEDIA": 457,
+    "ALTA": 237,
+    "FRONTEIRA": 1
+  },
+  "alertas_persistentes_multi_3h": 615,
+  "consenso_mvp_e_multi_sem_fronteira": 49
+}

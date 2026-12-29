@@ -1,0 +1,17 @@
+{
+  "alertas_total_sem_fronteira": 1573,
+  "alertas_em_fim_de_semana": 276,
+  "alertas_em_feriado_pt": 287,
+  "altas_por_contexto": {
+    "Dia Util (Sem Contexto Externo)": 137,
+    "Fim de Semana": 68,
+    "Feriado (Pascoa) + Fim de Semana": 30,
+    "Feriado (Dia do Trabalhador)": 1,
+    "Feriado (Todos os Santos) + Fim de Semana": 1
+  },
+  "feriados_com_alerta_alta": [
+    "Dia do Trabalhador",
+    "Pascoa",
+    "Todos os Santos"
+  ]
+}
