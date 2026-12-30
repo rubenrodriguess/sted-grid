@@ -1,4 +1,5 @@
-﻿from pathlib import Path
+import json
+from pathlib import Path
 import pandas as pd
 import plotly.graph_objects as go
 import streamlit as st
@@ -19,6 +20,90 @@ DISTRITO_PILOTO = {
 
 
 @st.cache_data
+@st.cache_data
+def carregar_ensemble_parquet(path_str: str) -> pd.DataFrame:
+    return pd.read_parquet(path_str)
+
+
+def render_ensemble_contexto_section() -> None:
+    st.divider()
+    st.subheader("Ensemble & Contexto Calend?rio (PT)")
+
+    ens_path = Path("outputs/ensemble_resumo.json")
+    ctx_path = Path("outputs/contexto_resumo.json")
+    pq_path = Path("data/processed/sted_grid_ensemble_nacional.parquet")
+
+    if ens_path.exists():
+        ens = json.loads(ens_path.read_text(encoding="utf-8"))
+        prios = ens.get("prioridades", {})
+        c1, c2, c3, c4, c5, c6 = st.columns(6)
+        c1.metric("Registos", f"{ens.get('registos_total', 0):,}")
+        c2.metric("ALTA", prios.get("ALTA", 0))
+        c3.metric("M?DIA", prios.get("MEDIA", 0))
+        c4.metric("BAIXA", prios.get("BAIXA", 0))
+        c5.metric("FRONTEIRA", prios.get("FRONTEIRA", ens.get("border_artifacts", 0)))
+        c6.metric("Consenso MVP+Multi", ens.get("consenso_mvp_e_multi_sem_fronteira", 0))
+        st.caption(f"Alertas persistentes multi (>=3h): {ens.get('alertas_persistentes_multi_3h', 0)}")
+    else:
+        st.info("Resumo do ensemble ainda n?o encontrado em `outputs/ensemble_resumo.json`.")
+
+    if ctx_path.exists():
+        ctx = json.loads(ctx_path.read_text(encoding="utf-8"))
+        with st.expander("Contexto Externo (Fins de semana / Feriados PT)"):
+            k1, k2, k3 = st.columns(3)
+            k1.metric("Alertas s/ fronteira", ctx.get("alertas_total_sem_fronteira", 0))
+            k2.metric("Em fim de semana", ctx.get("alertas_em_fim_de_semana", 0))
+            k3.metric("Em feriado PT", ctx.get("alertas_em_feriado_pt", 0))
+
+            altas_ctx = ctx.get("altas_por_contexto", {})
+            if altas_ctx:
+                st.dataframe(
+                    pd.DataFrame([{"Contexto": k, "Alertas ALTA": v} for k, v in altas_ctx.items()]),
+                    use_container_width=True,
+                    hide_index=True,
+                )
+
+            feriados = ctx.get("feriados_com_alerta_alta", [])
+            if feriados:
+                st.caption("Feriados com alerta ALTA: " + ", ".join(feriados))
+
+    if pq_path.exists():
+        df_ens = carregar_ensemble_parquet(str(pq_path))
+        f1, f2, f3 = st.columns(3)
+        prio_opts = sorted(df_ens["prioridade"].dropna().astype(str).unique().tolist())
+        sel_prio = f1.multiselect(
+            "Prioridade",
+            prio_opts,
+            default=[p for p in ["ALTA", "FRONTEIRA"] if p in prio_opts],
+            key="ens_prio_sel",
+        )
+        ctx_opts = sorted(df_ens["estado_contexto"].dropna().astype(str).unique().tolist())
+        sel_ctx = f2.multiselect("Estado de contexto PT", ctx_opts, default=[], key="ens_ctx_sel")
+        so_persistentes = f3.checkbox(
+            "Apenas persistentes multi (>=3h)",
+            value=False,
+            key="ens_persist_chk",
+        )
+
+        filtrado = df_ens.copy()
+        if sel_prio:
+            filtrado = filtrado[filtrado["prioridade"].astype(str).isin(sel_prio)]
+        if sel_ctx:
+            filtrado = filtrado[filtrado["estado_contexto"].astype(str).isin(sel_ctx)]
+        if so_persistentes and "alerta_persistente_multi" in filtrado.columns:
+            filtrado = filtrado[filtrado["alerta_persistente_multi"] == True]
+
+        cols_visiveis = [
+            c for c in [
+                "ds", "prioridade", "estado_contexto", "feriado_pt", "dia_semana_pt",
+                "persistencia_multi_h", "anomalia_mvp", "anomalia_uni", "anomalia_multi",
+                "total_kwh", "recon_mse", "recon_mse_multi",
+            ] if c in filtrado.columns
+        ]
+        st.caption(f"Registos filtrados: {len(filtrado)}")
+        st.dataframe(filtrado[cols_visiveis].head(200), use_container_width=True, hide_index=True)
+
+
 def carregar_parquet(path: Path) -> pd.DataFrame:
     return pd.read_parquet(path)
 
@@ -116,6 +201,7 @@ if modo.startswith("REAL"):
                     m["ds"] = m["ds"].dt.tz_localize(None)
                 m_sub = m[m["ds"].between(inicio, fim)]
                 st.caption(f"Multivariado (4 tensões) na janela: {int(m_sub['anomalia_lstm_ae_multi'].sum())} alertas")
+    render_ensemble_contexto_section()
     st.stop()
 
 # Modo SIMULADO / PILOTO
