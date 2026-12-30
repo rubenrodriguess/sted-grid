@@ -27,7 +27,7 @@ def carregar_ensemble_parquet(path_str: str) -> pd.DataFrame:
 
 def render_ensemble_contexto_section() -> None:
     st.divider()
-    st.subheader("Ensemble & Contexto Calend?rio (PT)")
+    st.subheader("Ensemble & Contexto Calendário (PT)")
 
     ens_path = Path("outputs/ensemble_resumo.json")
     ctx_path = Path("outputs/contexto_resumo.json")
@@ -39,7 +39,7 @@ def render_ensemble_contexto_section() -> None:
         c1, c2, c3, c4, c5, c6 = st.columns(6)
         c1.metric("Registos", f"{ens.get('registos_total', 0):,}")
         c2.metric("ALTA", prios.get("ALTA", 0))
-        c3.metric("M?DIA", prios.get("MEDIA", 0))
+        c3.metric("MÉDIA", prios.get("MEDIA", 0))
         c4.metric("BAIXA", prios.get("BAIXA", 0))
         c5.metric("FRONTEIRA", prios.get("FRONTEIRA", ens.get("border_artifacts", 0)))
         c6.metric("Consenso MVP+Multi", ens.get("consenso_mvp_e_multi_sem_fronteira", 0))
